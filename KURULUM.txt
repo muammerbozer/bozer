@@ -1,0 +1,34 @@
+# Muammer Bozer – Ana Ekran Uygulaması
+
+Bu paket, yüklediğiniz HTML sayfasının mevcut ekranlarını ve JavaScript işlevlerini koruyarak PWA (Progressive Web App) biçiminde paketlenmiştir.
+
+## Önemli: e-posta eki tek başına mobil uygulama kuramaz
+
+ZIP dosyasını e-postadan indirip içindeki `index.html` dosyasına dokunmak sayfayı açabilir; ancak Android/iPhone tarayıcıları `file://` adresinden ana ekrana kuruluma ve çevrimdışı servis çalışanına izin vermez. APK gerekmez; fakat ilk kurulum için uygulamanın HTTPS adresinden bir kez açılması gerekir.
+
+## Kurulum
+
+1. Bu ZIP paketini bir bilgisayara çıkarın.
+2. Paketin içindeki dosyaların tamamını bir HTTPS web alanına yükleyin. Örneğin GitHub Pages kullanılabilir.
+3. Telefonda bu HTTPS adresini Chrome (Android) veya Safari (iPhone) ile açın.
+4. Sayfa ilk kez tamamen yüklensin; internet bağlantısı varken birkaç saniye bekleyin. Böylece ana sayfa ve kullanılan CDN kütüphaneleri önbelleğe alınır.
+5. Android: sayfadaki **Yükle** düğmesine dokunun. Düğme çıkmazsa Chrome menüsü > **Uygulamayı yükle** veya **Ana ekrana ekle**.
+6. iPhone: Safari paylaş menüsü > **Ana Ekrana Ekle**.
+7. Sonrasında ana ekrandaki **Muammer Bozer** simgesinden açabilirsiniz.
+
+## Çevrimdışı çalışma ve veriler
+
+- Uygulamanın ana HTML/CSS/JavaScript dosyaları ilk çevrimiçi açılışta önbelleğe alınır.
+- Excel/PDF kütüphaneleri CDN'den ilk kez yüklenip önbelleğe alındıktan sonra çevrimdışı kullanılabilir.
+- e-Devlet, ÖSYM, MEB vb. dış bağlantılar internet gerektirir.
+- Mevcut uygulamanın kayıtları tarayıcının `localStorage` alanında tutulur. Bu nedenle veriler cihaz ve tarayıcıya özeldir; uygulamayı başka cihaza kurmak verileri otomatik taşımaz. Uygulamadaki Yedekle/Güncelle işlevlerini kullanın.
+- Tarayıcı verilerini temizlemek kayıtları silebilir. Düzenli yedek alın.
+
+## Paket içeriği
+
+- `index.html` – mevcut uygulama ve yükleme arayüzü
+- `manifest.webmanifest` – ana ekran uygulama tanımı
+- `sw.js` – çevrimdışı önbellek
+- `icons/` – ana ekran simgeleri
+
+**Not:** Uygulama yerel verilerle çalışır; HTTPS yalnızca ilk kurulum, güncelleme ve tarayıcının PWA güvenlik şartı içindir. APK veya mağaza kurulumu gerektirmez.
